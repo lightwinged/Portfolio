@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonali Pan — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F1;
+    --ink: #1A1814;
+    --ink-soft: #4A4740;
+    --ink-muted: #8A8680;
+    --accent: #C8502A;
+    --accent-light: #F0E8E3;
+    --rule: #D8D4CE;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(247,245,241,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    padding: 6rem 3rem 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--rule);
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .hero-bio {
+    font-size: 1.0rem;
+    color: var(--ink-soft);
+    max-width: 420px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.45s;
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.55s;
+  }
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--ink);
+    border: none;
+    padding: 0.85rem 1.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    padding: 0.85rem 1.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  .hero-right {
+    padding: 6rem 3rem 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.6s;
+  }
+
+  .skills-section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .skill-group { margin-bottom: 2rem; }
+  .skill-group-name {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1.2rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+  }
+
+  /* ── PROJECTS ── */
+  .projects { background: white; }
+  .project-grid { display: grid; gap: 2px; }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    transition: border-color 0.25s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s;
+  }
+  .project-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .project-card:hover { border-color: var(--ink); }
+
+  .project-meta {
+    padding: 2.5rem;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .project-index {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .project-type {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 0.25rem 0.6rem;
+    width: fit-content;
+  }
+  .project-impact {
+    margin-top: auto;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .project-impact-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+
+  .project-body { padding: 2.5rem; }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+  .detail-cell {
+    background: var(--bg);
+    padding: 0.9rem 1rem;
+  }
+  .detail-cell-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+  }
+  .detail-cell-val {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    border: 1px solid var(--rule);
+    padding: 0.2rem 0.55rem;
+  }
+
+  .reflection {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-light);
+  }
+  .reflection-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .reflection p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.65;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--bg); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding-top: 0.2rem;
+    line-height: 1.6;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute; left: 0;
+    color: var(--ink-muted);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .about .section-title { color: var(--bg); }
+  .about .section-num { color: var(--accent); }
+  .about .section-header { border-color: rgba(255,255,255,0.12); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(247,245,241,0.85);
+  }
+  .about-text strong {
+    color: var(--bg);
+    font-weight: 500;
+  }
+  .about-details { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-detail-row {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .about-detail-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247,245,241,0.4);
+    width: 100px;
+    flex-shrink: 0;
+    padding-top: 0.1rem;
+  }
+  .about-detail-val {
+    font-size: 0.9rem;
+    color: rgba(247,245,241,0.8);
+    line-height: 1.6;
+  }
+  .about-detail-val a {
+    color: var(--bg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--bg);
+    text-align: center;
+    padding: 6rem 3rem;
+  }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.15;
+  }
+  .contact-heading em { font-style: italic; color: var(--ink-soft); }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer span {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 5rem 1.5rem 3rem; }
+    .hero-right { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-meta { border-right: none; border-bottom: 1px solid var(--rule); }
+    .project-detail-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Sonali Pan</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Credit Risk · Machine Learning · MLOps</p>
+    <h1 class="hero-name">Sonali<br><em>Pan</em></h1>
+    <p class="hero-bio">
+      I build machine learning systems that make credit risk decisions more accurate, fair, and robust — from acquisition scorecards to portfolio early-warning signals. Currently at IDFC First Bank, Mumbai.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">₹8Cr+</span>
+        <span class="stat-label">Annual savings delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">30M+</span>
+        <span class="stat-label">Bureau records managed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3 yrs</span>
+        <span class="stat-label">Industry experience</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="mailto:sonalipanno1@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="skills-section-label">Technical Expertise</p>
+    <div class="skill-group">
+      <p class="skill-group-name">Modelling</p>
+      <div class="skill-tags">
+        <span class="skill-tag">XGBoost</span>
+        <span class="skill-tag">Logistic Regression</span>
+        <span class="skill-tag">Isolation Forest</span>
+        <span class="skill-tag">Mixture of Experts</span>
+        <span class="skill-tag">Neural Networks</span>
+        <span class="skill-tag">Decision Trees</span>
+        <span class="skill-tag">KMeans / Hierarchical</span>
+        <span class="skill-tag">SHAP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Engineering & MLOps</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Python · PySpark · SQL</span>
+        <span class="skill-tag">Airflow</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Drift Monitoring</span>
+        <span class="skill-tag">Retraining Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Credit Risk Domain</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Behavioural Scorecards</span>
+        <span class="skill-tag">Acquisition Scoring</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Portfolio Monitoring</span>
+        <span class="skill-tag">Bureau Data (CIBIL)</span>
+        <span class="skill-tag">Gini / KS Metrics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Selected Projects</h2>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card" data-animate>
+      <div class="project-meta">
+        <span class="project-index">Project 01</span>
+        <span class="project-type">Anomaly Detection · A/B Testing</span>
+        <div style="margin-top: auto;">
+          <div class="project-impact">₹8Cr+</div>
+          <div class="project-impact-label">Annual savings · statistically validated</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Credit Card Limit & Blocking Strategy via Isolation Forest</h3>
+        <p class="project-desc">
+          Designed and led an end-to-end A/B test to evaluate a behavioural intervention strategy for high-risk credit card customers. Used Isolation Forest — an unsupervised anomaly detection algorithm — to identify customers exhibiting abnormal spending and repayment patterns warranting proactive limit decreases or account blocks. Rigorously validated the strategy through a controlled experiment with guardrails to prevent customer harm, achieving a 5% reduction in early delinquency (p&lt;0.05). Managed customer escalations and monitored live guardrails throughout the experiment.
+        </p>
+        <div class="project-detail-grid">
+          <div class="detail-cell">
+            <div class="detail-cell-label">Algorithm</div>
+            <div class="detail-cell-val">Isolation Forest</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Methodology</div>
+            <div class="detail-cell-val">A/B Test (p&lt;0.05)</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Outcome</div>
+            <div class="detail-cell-val">−5% Early Delinquency</div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Isolation Forest</span>
+          <span class="tech-tag">Hypothesis Testing</span>
+          <span class="tech-tag">PySpark</span>
+          <span class="tech-tag">AWS</span>
+        </div>
+        <div class="reflection">
+          <div class="reflection-label">Reflection</div>
+          <p>The guardrail design was as important as the model itself. A false positive in a blocking strategy creates real customer harm — getting the experiment architecture right, including escalation paths and rollback criteria, was the harder and more consequential problem.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card" data-animate>
+      <div class="project-meta">
+        <span class="project-index">Project 02</span>
+        <span class="project-type">Advanced ML · Portfolio Intelligence</span>
+        <div style="margin-top: auto;">
+          <div class="project-impact">Early<br>Warning</div>
+          <div class="project-impact-label">Macro-sensitive portfolio signal</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Mixture of Experts Model for Macroeconomic Stress Detection</h3>
+        <p class="project-desc">
+          Architected a Mixture of Experts (MoE) framework combining unsupervised segmentation with supervised modelling to identify customer cohorts whose credit behaviour is sensitive to macroeconomic shifts — such as rate hikes, inflation shocks, or sectoral downturns. Each "expert" model specialises in a distinct behavioural regime, with a learned gating function routing customers dynamically. The system functions as a portfolio-level early warning signal, enabling preemptive risk interventions before delinquency rates surface in lagging indicators.
+        </p>
+        <div class="project-detail-grid">
+          <div class="detail-cell">
+            <div class="detail-cell-label">Framework</div>
+            <div class="detail-cell-val">Mixture of Experts</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Segmentation</div>
+            <div class="detail-cell-val">Unsupervised + Supervised</div>
+          </div>
+          <div class="detail-cell">
+            <div class="detail-cell-label">Signal Type</div>
+            <div class="detail-cell-val">Leading Indicator</div>
+          </div>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">PyTorch</span>
+          <span class="tech-tag">KMeans</span>
+          <span class="tech-tag">XGBoost</span>
+          <span class="tech-tag">PySpark</span>
+          <span class="tech-tag">Macroeconomic Features</span>
+        </div>
+        <div class="reflection">
+          <div class="reflection-label">Reflection</div>
+          <p>The hardest design choice was the gating mechanism — whether to use a hard or soft assignment between experts. Soft routing improved stability considerably but introduced interpretability challenges that required custom SHAP-based decomposition to satisfy internal model governance requirements.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item" data-animate>
+      <div class="exp-date">Jul 2023 – Present<br>Mumbai</div>
+      <div>
+        <div class="exp-role">Data Scientist</div>
+        <div class="exp-company">IDFC First Bank</div>
+        <ul class="exp-bullets">
+          <li>Acting Risk Lead for a 2-person team; defined technical scope for Gen-2 modelling projects and mentored junior scientists on executive-ready analyses</li>
+          <li>Led Isolation Forest A/B test achieving 5% reduction in early delinquency and ₹8Cr+ annual savings</li>
+          <li>Building Mixture of Experts model for macroeconomic early-warning signals across the credit card portfolio</li>
+          <li>Developed XGBoost over-leverage classifier segmenting users with 2–4× higher delinquencies at acquisition</li>
+          <li>Enhanced behavioural scorecard Gini by 5%; expanded positive intervention campaign base by 15%</li>
+          <li>Institutionalized Portfolio Health Framework with longitudinal cohort analysis for portfolio stress detection</li>
+          <li>Automated model monitoring on Airflow — population and feature drift detection triggering retraining</li>
+          <li>Optimised feature engineering pipelines, reducing runtime by 50% and cutting cloud compute costs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item" data-animate>
+      <div class="exp-date">May – Jul 2022<br>Mumbai</div>
+      <div>
+        <div class="exp-role">Data Science Intern</div>
+        <div class="exp-company">IDFC First Bank</div>
+        <ul class="exp-bullets">
+          <li>Redesigned legacy SAS-based Pre-Delinquency model into PySpark/Python on AWS, reducing runtime by 10+ hours</li>
+          <li>Improved model Gini by 3% through full architectural redevelopment</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      I'm a data scientist specialising in <strong>credit risk and machine learning</strong> at scale. My work sits at the intersection of rigorous statistical thinking, production-grade engineering, and real business impact — from designing controlled experiments to architecting monitoring systems that keep models honest over time.
+      <br><br>
+      I care about building models that are not just accurate, but <strong>explainable, fair, and operationally robust</strong>. Risk models influence real credit decisions for real people — that responsibility shapes how I approach the craft.
+      <br><br>
+      I'm currently exploring senior data science opportunities in credit risk and AI, particularly at organisations building the next generation of risk infrastructure.
+    </div>
+    <div class="about-details">
+      <div class="about-detail-row">
+        <span class="about-detail-label">Education</span>
+        <span class="about-detail-val">M.Sc. Economics, IGDR (RBI Institute) · 3.50/4.0<br>B.A. Hons. Economics, Miranda House · 8.41/10.0</span>
+      </div>
+      <div class="about-detail-row">
+        <span class="about-detail-label">Recognition</span>
+        <span class="about-detail-val">Best Debut of the Year, IDFC First (2024)<br>1st Place, Internal Pitching Competition (2024)</span>
+      </div>
+      <div class="about-detail-row">
+        <span class="about-detail-label">Location</span>
+        <span class="about-detail-val">Mumbai, India · Open to relocation</span>
+      </div>
+      <div class="about-detail-row">
+        <span class="about-detail-label">Contact</span>
+        <span class="about-detail-val"><a href="mailto:sonalipanno1@gmail.com">sonalipanno1@gmail.com</a><br>+91 99727 82408</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="contact-label">Open to Opportunities</p>
+  <h2 class="contact-heading">Let's build something<br><em>that matters.</em></h2>
+  <div class="contact-links">
+    <a href="mailto:sonalipanno1@gmail.com" class="btn-primary">sonalipanno1@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sonali-pan-293428190/" class="btn-ghost" target="_blank">LinkedIn →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Sonali Pan</span>
+  <span>Credit Risk · Machine Learning · Mumbai</span>
+</footer>
+
+<script>
+  // Scroll-triggered animation
+  const animateEls = document.querySelectorAll('[data-animate]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  animateEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
